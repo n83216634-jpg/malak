@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title></title>
+
+<!-- Elegant fonts (falls back gracefully to system serif/sans if offline) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- Global floating hearts + sparkles layer        -->
+  <!-- JS injects animated hearts/sparkles in here     -->
+  <!-- ============================================= -->
+  <div id="hearts-container" class="hearts-container" aria-hidden="true"></div>
+  <div id="sparkles-container" class="sparkles-container" aria-hidden="true"></div>
+
+  <!-- ============================================= -->
+  <!-- 1) LOADING SCREEN                              -->
+  <!-- ============================================= -->
+  <section id="loading-screen" class="screen active loading-screen">
+    <div class="loader-heart">
+      <span></span><span></span>
+    </div>
+    <p class="loader-text">جاري تجهيز المفاجأة</p>
+    <div class="loader-dots"><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- 2) WELCOME PAGE                                 -->
+  <!-- ============================================= -->
+  <section id="welcome-page" class="screen welcome-page">
+    <div class="welcome-glow"></div>
+    <h1 class="welcome-title">
+      <span class="heart-pop">❤️</span> أهلاً بيكي يا ام جيسيكا <span class="heart-pop"></span>
+    </h1>
+    <p class="welcome-sub">بس قولي انت مين احسن تكوني حراميه ولا حاجه</p>
+    <button id="start-btn" class="btn-primary">
+      <span>اتفضلي يا دكتوره</span> 
+    </button>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- 3) LOGIN PAGE                                   -->
+  <!-- ============================================= -->
+  <section id="login-page" class="screen login-page">
+    <form id="login-form" class="glass-card login-card" autocomplete="off">
+      <h2 class="card-title">الولا ياسو بيقولك اتفضلي يا رولا </h2>
+
+      <label class="field-label" for="name-input">الاسم</label>
+      <input type="text" id="name-input" class="text-input" placeholder="اكتبي اسمك هنا" required>
+
+      <label class="field-label" for="password-input">كلمة المرور</label>
+      <input type="password" id="password-input" class="text-input" placeholder="5/2012" required>
+
+      <button type="submit" class="btn-primary"> دوسي هنا يا ايقونه</button>
+
+      <p id="login-error" class="login-error hidden">الاسم أو كلمة المرور غير صحيحة 💗</p>
+    </form>
+
+    <!-- Success overlay animation shown after correct login -->
+    <div id="login-success" class="login-success hidden">
+      <div class="success-heart"></div>
+      <p>أهلاً بيكِي تاني اتفرجي على الفيديو كامل بقى</p>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- 4) VIDEO PAGE                                   -->
+  <!-- ============================================= -->
+  <section id="video-page" class="screen video-page">
+    <div class="video-wrapper">
+      <video id="surprise-video" playsinline webkit-playsinline preload="metadata">
+        <source src="videos/video1.mp4" type="video/mp4">
+      </video>
+
+      <!-- Shown automatically if video1.mp4 hasn't been added yet -->
+      <div id="video-placeholder" class="video-placeholder hidden">
+        <div class="placeholder-icon">🎬</div>
+        <p>هنا هيتشغل الفيديو بتاعك</p>
+        <span class="placeholder-hint">ضيفي ملف videos/video1.mp4</span>
+        <button id="skip-video-btn" class="btn-secondary">تخطي ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- 5) PHOTO GALLERY                                -->
+  <!-- ============================================= -->
+  <section id="gallery-page" class="screen gallery-page">
+    <h2 class="section-heading">صور بحبها📸</h2>
+
+    <div class="gallery-container">
+      <div id="gallery-track" class="gallery-track"><!-- slides injected by JS --></div>
+
+      <button id="gallery-prev" class="gallery-nav gallery-nav-prev" aria-label="السابق">‹</button>
+      <button id="gallery-next" class="gallery-nav gallery-nav-next" aria-label="التالي">›</button>
+
+      <div id="gallery-dots" class="gallery-dots"></div>
+    </div>
+
+    <button id="gallery-continue-btn" class="btn-primary"> الي بعده</button>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- 6) LETTER PAGE                                  -->
+  <!-- ============================================= -->
+  <section id="letter-page" class="screen letter-page">
+    <div class="glass-card letter-card">
+      <div class="letter-seal">💌</div>
+      <p id="letter-text" class="letter-text"></p><span id="letter-cursor" class="letter-cursor">|</span>
+    </div>
+    <button id="letter-continue-btn" class="btn-primary hidden"> الي بعده</button>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- 7) FINAL PAGE                                   -->
+  <!-- ============================================= -->
+  <section id="final-page" class="screen final-page">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="big-heart-wrap">
+      <div class="big-heart">❤️</div>
+    </div>
+    <h1 class="final-text">مش عايزاكي تكوني متضايقه<br>وكل حاجه هتتحل مش بعمل الكلام ده لاي حد خدي بالك❤️</h1>
+    <button id="restart-btn" class="btn-primary">ابدئي من جديد 🔄</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
